@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AURORA · L'Odyssée racontée par CHROME</title>
+  <meta name="description" content="La mission AURORA, de l'arrivée en orbite de l'Odyssey IV au message final de l'équipage, racontée par CHROME, cellule de communication du Centre de Contrôle Aurora." />
+  <meta name="theme-color" content="#030304" />
+  <meta property="og:title" content="AURORA · L'Odyssée racontée par CHROME" />
+  <meta property="og:description" content="32 heures. Six astronautes. Une structure d'origine inconnue. Et une cellule de communication qui n'a pas dormi." />
+  <meta property="og:image" content="/img/premier-contact.webp" />
+  <link rel="icon" href="/img/etoile-chrome.webp" />
+</head>
+<body class="is-loading">
+
+  <!-- ░░ Préchargement ░░ -->
+  <div class="boot" id="boot" aria-live="polite">
+    <div class="boot__inner">
+      <img class="boot__star" src="/img/etoile-chrome.webp" alt="" />
+      <p class="boot__label">Acquisition du signal Odyssey IV</p>
+      <p class="boot__pct"><span id="boot-pct">0</span> %</p>
+      <div class="boot__bar"><i id="boot-bar"></i></div>
+      <button class="btn-liaison" id="btn-liaison" disabled>
+        <span class="btn-liaison__txt">Établir la liaison</span>
+        <span class="btn-liaison__sub">son recommandé · 4 min 30</span>
+      </button>
+      <button class="boot__silent" id="btn-silent" disabled>Entrer sans le son</button>
+    </div>
+  </div>
+
+  <!-- ░░ Scènes WebGL persistantes ░░ -->
+  <canvas class="gl gl--field" id="gl-field" aria-hidden="true"></canvas>
+  <canvas class="gl gl--planet" id="gl-planet" aria-hidden="true"></canvas>
+  <div class="fx-grain" aria-hidden="true"></div>
+  <canvas class="fx-degrade" id="fx-degrade" aria-hidden="true"></canvas>
+
+  <!-- ░░ HUD ░░ -->
+  <header class="hud" id="hud">
+    <a class="hud__logo" href="#liaison" aria-label="CHROME, retour au début"><img src="/img/logo-chrome.webp" alt="CHROME" /></a>
+    <div class="hud__act"><span id="hud-evt">Liaison</span><span id="hud-evt-name">Centre de Contrôle Aurora</span></div>
+    <p class="hud__clock" aria-label="Heure de mission">
+      <span class="hud__date" id="hud-date">03/12</span>
+      <strong class="hud__time" id="hud-time">09:40:00</strong>
+      <span class="hud__utc">UTC</span>
+    </p>
+    <div class="hud__tools">
+      <button class="hud__btn" id="btn-notes" aria-pressed="false" title="Afficher les commentaires de la cellule">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 13.6 10.4 22 12 13.6 13.6 12 22 10.4 13.6 2 12 10.4 10.4Z"/></svg>
+        <span>Commentaires de la cellule</span>
+      </button>
+      <button class="hud__btn hud__btn--sound" id="btn-sound" aria-pressed="false" title="Son">
+        <i></i><i></i><i></i><i></i><span class="sr">Activer ou couper le son</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="frise" id="frise" aria-label="Frise des transmissions EVT-01 à EVT-14">
+    <i class="frise__fill" id="frise-fill" aria-hidden="true"></i>
+    <ol class="frise__list" id="frise-list"></ol>
+    <p class="frise__bubble" id="frise-bubble" role="status"></p>
+  </nav>
+  <div class="cut" id="cut" aria-hidden="true"></div>
+
+  <div class="wave" aria-hidden="true"><canvas id="hud-wave"></canvas><span class="wave__label" id="wave-label">cycle · —</span></div>
+
+  <main id="story">
+
+    <!-- ═══════════════ 0 · LIAISON ═══════════════ -->
+    <section class="act act--hero" id="liaison" data-act="0" data-name="liaison" data-h="0">
+      <div class="hero">
+        <p class="kicker" data-reveal>Centre de Contrôle Aurora · Cellule CHROME présente</p>
+        <h1 class="hero__title" data-split>AURORA</h1>
+        <p class="hero__sub" data-reveal>L'odyssée en 32 <em class="chrome-word">heures</em></p>
+        <p class="hero__lede" data-reveal>Six astronautes en orbite autour de Kepler-452c. Une vallée immense. Un signal que personne n'attendait. Et une cellule de communication qui n'a pas dormi.</p>
+        <div class="hero__scroll" data-reveal><span>Faites défiler, la transmission commence</span><i></i></div>
+      </div>
+      <aside class="note" style="--x: 68%; --y: 70%; --r: 4deg">Le chrome liquide derrière ce titre suit votre souris. Oui, on a passé trop de temps dessus.</aside>
+    </section>
+
+    <!-- ═══════════════ I · ARRIVÉE ═══════════════ -->
+    <section class="act act--arrivee" id="arrivee" data-act="I" data-name="arrivée en orbite" data-h="3.75">
+      <div class="chapter-title">
+        <p class="meta">EVT-01 · Premier contact visuel · <time>03/12 09:45:00</time> UTC</p>
+        <h2>Arrivée en <em class="chrome-word">orbite</em></h2>
+      </div>
+
+      <!-- Un seul plan : approche de Kepler-452c, passage de l'Odyssey IV, l'équipage en orbite -->
+      <div class="orbit" id="orbit">
+        <div class="orbit__copy" id="orbit-copy">
+          <div class="transmission" data-type>
+            <p class="transmission__from">Transmission · Lt. A. Laurent · zone Alpha</p>
+            <blockquote>CCA, ici Laurent. On vient de terminer le premier survol basse altitude de la zone Alpha. Les images arrivent. C'est… c'est vraiment autre chose de le voir de près. La vallée d'Aurélia est immense. Patel est comme un gosse devant un sapin de Noël.</blockquote>
+          </div>
+          <div class="facts" data-reveal>
+            <p><strong data-count="18">0</strong><span>mois de voyage</span></p>
+            <p><strong data-count="1400" data-sep>0</strong><span>années-lumière</span></p>
+            <p><strong data-count="12000" data-sep>0</strong><span>candidats pour six places</span></p>
+          </div>
+        </div>
+        <img class="orbit__ship" id="orbit-ship" src="/img/schema-odyssey.webp" alt="" aria-hidden="true" />
+        <div class="orbit__head" id="orbit-head">
+          <p class="kicker">Ils sont six. Ils sont loin.</p>
+          <h3>L'équipage de l'<em class="chrome-word">Odyssey</em> IV</h3>
+          <p class="orbit__help">Cliquez sur un visage pour ouvrir sa fiche. Attrapez la planète pour la faire tourner.</p>
+        </div>
+        <div class="orbit__ring" id="orbit-ring" role="list" aria-label="Équipage de l'Odyssey IV"></div>
+        <article class="orbit__fiche" id="orbit-fiche" aria-live="polite" hidden></article>
+        <p class="orbit__scroll" id="orbit-scroll" aria-hidden="true">Approche de Kepler-452c</p>
+        <aside class="note" style="--x: 4%; --y: 86%; --r: -3deg">La planète est texturée avec la photothèque Blender de la cellule. Treize rendus, zéro photo de vacances.</aside>
+        <aside class="note" style="--x: 4%; --y: 78%; --r: 3deg">Erratum assumé : sur nos fiches d'origine, Wong s'appelait « Yong » et Silva « Silvia ». Corrigé ici. On ne vous dira pas qui a tapé ça à 4 h du matin.</aside>
+      </div>
+
+      <div class="docs-strip" data-reveal>
+        <figure class="doc" data-doc="/img/doc-arrivee-orbite.webp" data-title="Communiqué · Arrivée en orbite">
+          <img src="/img/doc-arrivee-orbite.webp" alt="Communiqué de presse de CHROME : Odyssey IV en orbite autour de Kepler-452c" loading="lazy" />
+          <figcaption>Communiqué · arrivée en orbite</figcaption>
+        </figure>
+        <figure class="doc doc--tall" data-doc="/img/poster-odyssey.webp" data-title="Infographie · Odyssey IV">
+          <img src="/img/poster-odyssey.webp" alt="Infographie verticale du vaisseau Odyssey IV" loading="lazy" />
+          <figcaption>Infographie · Odyssey IV</figcaption>
+        </figure>
+        <div class="docs-strip__text">
+          <h3>Être la source qui fait foi</h3>
+          <p>Premier réflexe de la cellule : un communiqué officiel, une infographie du vaisseau et un kit graphique entièrement en chrome. Un contenu CHROME se reconnaît au premier regard. C'est voulu : dans 20 heures, il faudra distinguer le vrai du faux.</p>
+        </div>
+      </div>
+
+      <!-- Incident + Silva -->
+      <div class="minor" data-reveal>
+        <p class="minor__time">EVT-02 · Incident technique mineur · <time>03/12 11:01:00</time> UTC</p>
+        <p class="minor__txt">Défaillance du capteur thermique du module 3. Impact : négligeable. Réparation estimée : 4 h.</p>
+        <p class="minor__ok">Traité en note interne. Pas de panique, pas de communiqué.</p>
+      </div>
+
+      <div class="silva" id="silva">
+        <div class="silva__video">
+          <video data-src="/media/emotion.webm" poster="/media/emotion-poster.jpg" muted loop playsinline preload="none"></video>
+        </div>
+        <div class="silva__text">
+          <p class="kicker">EVT-03 · Message personnel viral · <time>03/12 13:01:00</time> UTC</p>
+          <p class="silva__quote" data-words>« Maman, Papa… Aujourd'hui ça fait exactement deux ans que je suis partie de la maison. La Terre me manque. Vous me manquez. Mais quand je regarde par le hublot et que je vois cette planète qu'aucun humain n'a jamais vue de si près… je sais pourquoi je suis là. »</p>
+          <p class="silva__sign">Dr. E. Silva, médecin de bord</p>
+          <p class="silva__meta">Le message devient viral. La cellule le publie avec l'accord de la famille, sans rien y ajouter : un carrousel citation et un message officiel d'accompagnement.</p>
+          <div class="silva__docs">
+            <figure class="doc doc--sq" data-doc="/img/citation-silva.webp" data-title="Carrousel · Citation Dr. Silva"><img src="/img/citation-silva.webp" alt="Post citation du Dr. Silva" loading="lazy" /></figure>
+            <figure class="doc" data-doc="/img/doc-message-silva.webp" data-title="Message officiel d'accompagnement"><img src="/img/doc-message-silva.webp" alt="Message officiel d'accompagnement du Dr. Silva" loading="lazy" /></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ II · TEMPÊTE ═══════════════ -->
+    <section class="act act--tempete" id="tempete" data-act="II" data-name="tempête solaire" data-h="9.02">
+      <div class="storm" id="storm">
+        <div class="storm__bg"><img src="/img/eruption.webp" alt="" /></div>
+        <div class="storm__alert">
+          <p class="storm__code">EVT-04 · Alerte · <time>03/12 15:01:00</time> UTC</p>
+          <h2 class="storm__title" data-glitch="Tempête solaire">Tempête <em class="chrome-word">solaire</em></h2>
+          <ul class="storm__stats">
+            <li><strong>M4</strong>classe</li>
+            <li><strong>45 min</strong>avant l'impact</li>
+            <li><strong>6 à 8 h</strong>de perturbation</li>
+            <li><strong id="storm-rate">10 %</strong>de débit</li>
+          </ul>
+          <p class="storm__proto">Protocole COM-DEGRAD activé. Ce site aussi.</p>
+          <button class="hold" id="btn-hold" aria-describedby="hold-help">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" /><circle class="hold__ring" cx="60" cy="60" r="54" /></svg>
+            <span>Maintenir pour rétablir le signal</span>
+          </button>
+          <p class="hint" id="hold-help">Maintenez le bouton (ou la barre d'espace) pour relancer l'antenne principale.</p>
+        </div>
+      </div>
+
+      <div class="storm-after">
+        <div class="filmstrip" id="filmstrip">
+          <div class="filmstrip__track">
+            <img src="/img/tempete-01.webp" alt="Carrousel tempête, slide 1 : tempête solaire en approche" loading="lazy" />
+            <img src="/img/tempete-02.webp" alt="Slide 2 : une éruption de son étoile" loading="lazy" />
+            <img src="/img/tempete-03.webp" alt="Slide 3 : les chiffres, 45 min, 6 à 8 h, 10 %" loading="lazy" />
+            <img src="/img/tempete-04.webp" alt="Slide 4 : le message de l'équipage" loading="lazy" />
+            <img src="/img/tempete-05.webp" alt="Slide 5 : silence radio, pas d'inquiétude" loading="lazy" />
+          </div>
+        </div>
+        <div class="storm-after__copy">
+          <h3>Silence radio, pas d'inquiétude</h3>
+          <p>Un carrousel en cinq temps pour expliquer une tempête solaire à huit milliards de personnes, un communiqué d'alerte et une vidéo tournée à 10 % de débit. Le message : ce silence est prévu.</p>
+          <div class="monitor">
+            <video data-src="/media/transmission-degradee.webm" poster="/media/transmission-degradee-poster.jpg" muted loop playsinline preload="none"></video>
+            <span class="monitor__tag">Transmission dégradée · vidéo de la cellule</span>
+          </div>
+          <figure class="doc doc--inline" data-doc="/img/doc-alerte-tempete.webp" data-title="Communiqué d'alerte publique"><img src="/img/doc-alerte-tempete.webp" alt="Communiqué d'alerte publique sur la tempête solaire" loading="lazy" /><figcaption>Communiqué d'alerte publique</figcaption></figure>
+        </div>
+        <p class="eod" data-reveal><span>EVT-05 · Rapport de fin de journée · 16:31:00 UTC</span>« Tempête en décroissance, signal qui se stabilise. L'équipage va bien. Le capteur est réparé. Bonne soirée, la Terre. »</p>
+        <aside class="note" style="--x: 64%; --y: 2%; --r: -2deg">Pendant 6 heures, l'équipage a eu 10 % de débit. Nous, 10 % de batterie.</aside>
+      </div>
+    </section>
+
+    <!-- ═══════════════ III · SIGNAL ═══════════════ -->
+    <section class="act act--signal" id="signal" data-act="III" data-name="le signal" data-h="12.52">
+      <div class="chapter-title">
+        <p class="meta">EVT-06 · Log automatique · <time>03/12 18:31:00</time> UTC</p>
+        <h2>Un signal <em class="chrome-word">anormal</em></h2>
+      </div>
+      <div class="log" data-type>
+        <p>LOG AUTOMATIQUE · Détection signal électromagnétique anormal. Source : vallée d'Aurélia. Durée : 3 min 42 s. Fréquence : non répertoriée dans les bases de données connues.</p>
+      </div>
+
+      <div class="radar" id="radar">
+        <canvas id="radar-canvas" aria-label="Radar de la vallée d'Aurélia : déplacez le faisceau pour localiser la source"></canvas>
+        <div class="radar__panel">
+          <p class="kicker">EVT-07 · Briefing confidentiel · <time>03/12 19:46:00</time> UTC</p>
+          <h3 class="radar__h">Localiser la source</h3>
+          <p class="radar__help">Déplacez le faisceau (souris, doigt ou flèches) au-dessus de la vallée. Écoutez.</p>
+          <dl class="radar__data">
+            <div><dt>Secteur</dt><dd id="radar-sector">··</dd></div>
+            <div><dt>Intensité</dt><dd id="radar-int">0 %</dd></div>
+            <div><dt>Fréquence</dt><dd>inconnue</dd></div>
+          </dl>
+          <p class="radar__lock" id="radar-lock">Source localisée · secteur 07 · 0 m · fond de la vallée</p>
+        </div>
+      </div>
+
+      <div class="maps">
+        <figure class="maps__main doc" data-doc="/img/cartographie-aurelia.webp" data-title="Cartographie du signal · Vallée d'Aurélia">
+          <img src="/img/cartographie-aurelia.webp" width="1920" height="1676" alt="Cartographie de la vallée d'Aurélia en huit secteurs : la source du signal est localisée dans le secteur 07, à 08:47:22 UTC" loading="lazy" />
+        </figure>
+        <div class="maps__copy">
+          <h3>Intriguer sans faire peur</h3>
+          <p>La vallée découpée en huit secteurs, la courbe régulière pendant trois minutes puis brouillée au-dessus du secteur 07, l'heure, la durée, la fréquence inconnue. Une cartographie pour les équipes du CCA, puis une version grand public. Couleurs sobres, faits seulement.</p>
+          <figure class="doc" data-doc="/img/signal-secteur07.webp" data-title="Le signal expliqué · Secteur 07"><img src="/img/signal-secteur07.webp" width="1920" height="1676" alt="Le signal expliqué : secteur 07, environ 15 km sur 12, réception à 08:47:22 UTC, brouillage à 3 min 05, fin à 3 min 42 s" loading="lazy" /></figure>
+          <figure class="doc" data-doc="/img/doc-rapport-anomalie.webp" data-title="Rapport d'anomalie classifié"><img src="/img/doc-rapport-anomalie.webp" alt="Rapport d'anomalie classifié" loading="lazy" /></figure>
+        </div>
+        <aside class="note" style="--x: 2%; --y: 96%; --r: 2deg">Notre cartographe a dessiné, corrigé, redessiné, puis modélisé en 3D. Le signal dure 3 min 42. La cartographie, un peu plus.</aside>
+      </div>
+
+      <div class="eva" id="eva">
+        <video data-src="/media/live-eva.webm" poster="/media/live-eva-poster.jpg" muted loop playsinline preload="none"></video>
+        <div class="eva__hud">
+          <p class="eva__live"><i></i>En direct · EVT-08 · 22:01:00 UTC</p>
+          <p class="eva__quote" data-type>« CCA, Laurent et Wong en approche du secteur 7. Visibilité correcte. Sol stable. On aperçoit… attendez… il y a quelque chose qui reflète la lumière à 200 mètres. Ce n'est pas rocheux. On continue. »</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ IV · DÉCOUVERTE ═══════════════ -->
+    <section class="act act--decouverte" id="decouverte" data-act="IV" data-name="la découverte" data-h="18.02">
+      <div class="dark" id="dark">
+        <div class="dark__img"><img src="/img/structure-cristal.webp" alt="Représentation artistique de la structure cristalline bioluminescente du secteur 7, par la cellule" /></div>
+        <div class="dark__veil" id="dark-veil"></div>
+        <p class="dark__prompt" id="dark-prompt">Il fait nuit dans le secteur 7. Votre lampe est allumée.<br /><span>Explorez avec la souris ou le doigt.</span></p>
+        <div class="dark__reveal" id="dark-reveal">
+          <p class="kicker">EVT-09 · Découverte confirmée · <time>04/12 00:01:00</time> UTC</p>
+          <h2>Quelque chose de fondamentalement <em class="chrome-word">nouveau</em></h2>
+          <p>Une structure cristalline translucide de 3,2 mètres. Elle produit sa propre lumière selon un cycle de 47 secondes et génère un champ électromagnétique faible mais mesurable. Le signal venait de là.</p>
+          <p class="cycle"><span>cycle</span><strong id="cycle-count">47</strong><span>s</span></p>
+        </div>
+      </div>
+
+      <div class="nova" id="nova">
+        <div class="nova__head">
+          <p class="kicker">Protocole NOVA · notification d'observation vérifiée anomale</p>
+          <h3>Choisir chaque mot</h3>
+          <p>À cette heure-là, un mot de travers fait le tour du monde. Voici un brouillon tel qu'Internet l'aurait écrit. Appliquez le protocole.</p>
+        </div>
+        <p class="nova__text" id="nova-text">
+          <span class="nv" data-ok="Observation confirmée">Incroyable</span> : l'équipage a trouvé une <span class="nv" data-ok="structure d'origine inconnue">créature lumineuse</span> au fond de la vallée. Les scientifiques parlent déjà de <span class="nv" data-ok="découverte scientifique majeure">vie extraterrestre</span>, et le signal serait un <span class="nv" data-ok="phénomène périodique">message alien</span> <span class="nv" data-ok="émis par une">envoyé par un</span> <span class="nv" data-ok="formation cristalline">organisme vivant</span>.
+        </p>
+        <button class="btn-chrome" id="btn-nova" aria-pressed="false">Appliquer le protocole NOVA</button>
+        <div class="nova__doc">
+          <figure class="doc" data-doc="/img/doc-decouverte.webp" data-title="Communiqué de découverte · Structure cristalline"><img src="/img/doc-decouverte.webp" alt="Communiqué de découverte de la structure cristalline" loading="lazy" /><figcaption>Le communiqué officiel, zéro mot interdit</figcaption></figure>
+          <p>Le communiqué de découverte, la représentation artistique, le visualiseur du signal : tout a été écrit, dessiné et codé avec la liste NOVA scotchée à l'écran.</p>
+        </div>
+        <aside class="note" style="--x: 74%; --y: 12%; --r: -4deg">La liste des mots interdits était scotchée sur l'écran de notre rédactrice. Littéralement.</aside>
+      </div>
+    </section>
+
+    <!-- ═══════════════ V · CRISE ═══════════════ -->
+    <section class="act act--crise" id="crise" data-act="V" data-name="la crise" data-h="21.52">
+      <div class="eclipse-in" id="eclipse-in">
+        <p class="eclipse-in__proto">Protocole Éclipse</p>
+        <h2>La <span>crise</span></h2>
+        <p class="eclipse-in__time">EVT-10 · Manipulation et désinformation · <time>04/12 02:01:00</time> UTC</p>
+        <p class="eclipse-in__rule">En situation de crise, la cellule bascule : programmation suspendue, fond noir, texte blanc, sans éclats ni chrome. Ce site applique la règle.</p>
+      </div>
+
+      <div class="feed" id="feed" aria-label="Fil des réseaux, rumeurs non reprises">
+        <div class="feed__counter"><p class="kicker">EVT-11 · Crise médiatique totale · <time>04/12 03:31:00</time> UTC</p><strong id="calls">+0 %</strong><span>appels au standard du CCA</span></div>
+        <ul class="feed__list">
+          <li><span class="redact">██████ ███████ ██ ████████</span><em>4 chaînes de télévision</em></li>
+          <li><span class="redact">█████ ████ ███████ ███ ██ ██████</span><em>vidéo truquée</em></li>
+          <li><span class="redact">███ ████████ ███████ █████</span><em>famille du Dr. Silva harcelée</em></li>
+          <li><span class="redact">██████████ ███ ███████</span><em>hashtag en tendance</em></li>
+        </ul>
+        <p class="feed__rule">« Une rumeur se corrige sans être reprise. » Nous ne répéterons donc pas ce qu'elles disent. Vous voyez de quoi on parle.</p>
+      </div>
+
+      <div class="verdict" id="verdict">
+        <div class="verdict__head">
+          <p class="kicker">Vérifier avant de partager</p>
+          <h3>Vrai ou faux</h3>
+          <p>Glissez la carte vers la gauche ou la droite, ou utilisez les boutons.</p>
+        </div>
+        <div class="verdict__deck" id="deck">
+          <div class="vcard" data-answer="faux" data-why="Six membres d'équipage sont à bord, pas un de plus. Ils l'ont montré face caméra.">Il y a sept personnes à bord de l'Odyssey IV.</div>
+          <div class="vcard" data-answer="faux" data-why="La vidéo virale est un deepfake. Aucune image de ce type n'a été transmise par l'Odyssey IV.">La vidéo qui circule cette nuit a été tournée à bord.</div>
+          <div class="vcard" data-answer="vrai" data-why="Le champ est faible mais mesurable. C'est une donnée, pas une interprétation.">La structure du secteur 7 génère un champ électromagnétique.</div>
+          <div class="vcard" data-answer="vrai" data-why="Règle de la cellule : l'ASI et les familles sont prévenues avant toute annonce sensible.">Les familles de l'équipage sont informées avant le public.</div>
+        </div>
+        <div class="verdict__btns">
+          <button class="vbtn vbtn--faux" data-vote="faux">Faux</button>
+          <p class="verdict__score" id="verdict-score" aria-live="polite"></p>
+          <button class="vbtn vbtn--vrai" data-vote="vrai">Vrai</button>
+        </div>
+      </div>
+
+      <div class="answer">
+        <div class="answer__docs">
+          <figure class="doc" data-doc="/img/doc-dementi.webp" data-title="Communiqué de démenti officiel"><img src="/img/doc-dementi.webp" alt="Communiqué de démenti officiel du CCA" loading="lazy" /><figcaption>Démenti officiel</figcaption></figure>
+          <figure class="doc" data-doc="/img/thread-dementi.webp" data-title="Thread de démenti · 3 posts"><img src="/img/thread-dementi.webp" alt="Thread de démenti en trois posts" loading="lazy" /><figcaption>Thread de démenti</figcaption></figure>
+          <figure class="doc doc--wide" data-doc="/img/kit-reponse.webp" data-title="Kit de réponse · manipulation et désinformation"><img src="/img/kit-reponse.webp" alt="Kit de réponse à la désinformation" loading="lazy" /><figcaption>Kit de réponse</figcaption></figure>
+        </div>
+        <div class="phones">
+          <div class="phone"><video data-src="/media/verdict-faux.webm" poster="/media/verdict-faux-poster.jpg" muted loop playsinline preload="none"></video><span>Verdict : faux</span></div>
+          <div class="phone"><video data-src="/media/vrai-faux-30s.webm" poster="/media/vrai-faux-30s-poster.jpg" muted loop playsinline preload="none"></video><span>Vrai ou faux en 30 secondes</span></div>
+        </div>
+        <aside class="note" style="--x: 60%; --y: -2%; --r: 3deg">03:31. Quelqu'un a fabriqué un deepfake. Nous, on a fabriqué un démenti, un thread, un kit, deux vidéos. Et du café.</aside>
+      </div>
+
+      <div class="sixsix" id="sixsix">
+        <div class="sixsix__video">
+          <video data-src="/media/six-sur-six.webm" poster="/media/six-sur-six-poster.jpg" playsinline preload="none" controls></video>
+        </div>
+        <div class="sixsix__copy">
+          <p class="kicker">Réponse de l'équipage</p>
+          <h3>Six sur six</h3>
+          <p>Chacun passe face caméra, son nom à l'écran, pour que personne ne manque. Le ton est volontairement léger : un équipage qui plaisante est un équipage qui va bien.</p>
+          <button class="btn-chrome btn-chrome--small" id="btn-sixsix">Lancer la vidéo avec le son</button>
+        </div>
+      </div>
+
+      <div class="calm" id="calm">
+        <video data-src="/media/nuit-au-cca.webm" poster="/media/nuit-au-cca-poster.jpg" muted loop playsinline preload="none"></video>
+        <div class="calm__copy">
+          <p class="kicker">EVT-12 · Accalmie · <time>04/12 05:31:00</time> UTC</p>
+          <p class="calm__quote" data-words>« Les familles ont été rassurées. Ma mère m'a envoyé un message, elle va bien. Merci pour votre réactivité. Ça rappelle qu'on est loin… et qu'on compte sur vous là-bas. Restez vigilants. »</p>
+          <p class="calm__meta">Nuit au CCA · boucle vidéo de la cellule</p>
+        </div>
+        <aside class="note" style="--x: 64%; --y: 10%; --r: -2deg">La boucle « Nuit au CCA » a été tournée pendant l'accalmie. On était trop fatigués pour jouer la comédie.</aside>
+      </div>
+    </section>
+
+    <!-- ═══════════════ VI · SIGNAL RETOUR ═══════════════ -->
+    <section class="act act--retour" id="retour" data-act="VI" data-name="le signal retour" data-h="28.52">
+      <div class="retour" id="retour-stage">
+        <div class="retour__alarm">
+          <p class="kicker kicker--alert">EVT-13 · Log automatique · alerte maximale · <time>04/12 10:31:00</time> UTC</p>
+          <h2>Quelque chose a <em class="chrome-word">répondu</em></h2>
+        </div>
+        <div class="tuner" id="tuner">
+          <canvas id="tuner-canvas" aria-hidden="true"></canvas>
+          <div class="tuner__ui">
+            <p class="tuner__read"><span>période d'écoute</span><strong id="tuner-val">30,0 s</strong></p>
+            <input type="range" id="tuner-range" min="1" max="47" step="0.1" value="30" aria-label="Période d'écoute en secondes" />
+            <p class="tuner__hint" id="tuner-hint">Le cycle vient d'être divisé par dix. Accordez-vous sur lui.</p>
+          </div>
+        </div>
+        <div class="ripley" id="ripley">
+          <p class="ripley__from">Transmission · Cdt. E. Ripley · à toutes les cellules du CCA</p>
+          <p class="ripley__line">Oubliez les crises.</p>
+          <p class="ripley__line">Oubliez les rumeurs.</p>
+          <p class="ripley__line">Oubliez le classement.</p>
+          <p class="ripley__line">Ce qui se passe ici est plus grand que nous tous.</p>
+          <p class="ripley__line ripley__line--big">Quelque chose a répondu.</p>
+          <p class="ripley__line">Et c'est à vous de décider ce que l'humanité dit en retour.</p>
+          <p class="ripley__line ripley__line--cmd">Répondez.</p>
+        </div>
+      </div>
+
+      <div class="contact" id="contact">
+        <div class="contact__frame">
+          <div class="contact__img"><img src="/img/premier-contact-vertical.webp" srcset="/img/premier-contact-vertical.webp 1080w, /img/premier-contact-vertical-1620.webp 1620w" sizes="100vw" width="1080" height="1920" alt="Premier contact : sous une planète à anneaux, deux astronautes avancent dans la vallée vers une silhouette immobile, visuel iconique de la cellule" /></div>
+          <div class="contact__copy">
+            <p class="kicker">EVT13-B · Le visuel iconique</p>
+            <h3>Premier contact</h3>
+            <p>L'image que la cellule a voulue pour les livres d'histoire : deux combinaisons, une silhouette immobile au fond de la vallée, et les derniers mètres à parcourir. Pas de monstre, pas d'effet. Juste deux pas de plus.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ VII · LA TERRE RÉPOND ═══════════════ -->
+    <section class="act act--terre" id="terre" data-act="VII" data-name="la terre répond" data-h="29.5">
+      <div class="earth">
+        <div class="earth__letter">
+          <p class="kicker">EVT13-A · Le message de la Terre · proposition de la cellule CHROME</p>
+          <h2>À la structure du secteur <em class="chrome-word">7</em></h2>
+          <div class="letter" data-lines>
+            <p>Nous avons vu votre lumière. Toutes les quarante-sept secondes, puis toutes les quatre virgule sept.</p>
+            <p>Nous ne savons pas encore ce que vous êtes. Nous savons ce que nous sommes : huit milliards de témoins, six explorateurs, une planète bleue qui apprend à écouter.</p>
+            <p>Nous vous répondons avec ce que nous avons de plus précis : un nombre, une lumière, de la patience.</p>
+            <p>Nous ne viendrons pas plus près sans comprendre. Nous reviendrons. Nous écouterons encore.</p>
+            <p class="letter__sign">La Terre</p>
+          </div>
+        </div>
+        <div class="emit" id="emit">
+          <canvas id="emit-canvas" aria-hidden="true"></canvas>
+          <form class="emit__form" id="emit-form">
+            <label for="emit-input">À votre tour. Un mot, une phrase : ce que vous diriez au secteur 7.</label>
+            <div class="emit__row">
+              <input id="emit-input" maxlength="48" autocomplete="off" placeholder="Bonjour, on vous écoute." />
+              <button class="btn-chrome" type="submit">Émettre</button>
+            </div>
+            <p class="emit__code" id="emit-code" aria-live="polite">Votre message sera encodé en impulsions lumineuses, au rythme de 4,7 secondes.</p>
+          </form>
+        </div>
+      </div>
+      <aside class="note" style="--x: 70%; --y: 4%; --r: 2deg">Mission EVT13-A, longtemps restée « en attente ». On ne répond pas à une structure d'origine inconnue en cinq minutes.</aside>
+    </section>
+
+    <!-- ═══════════════ VIII · FIN DE MISSION ═══════════════ -->
+    <section class="act act--final" id="final" data-act="VIII" data-name="fin de mission" data-h="32.02">
+      <div class="final" id="final-stage">
+        <p class="kicker">EVT-14 · Message final de l'équipage · <time>04/12 14:01:00</time> UTC</p>
+        <div class="final__msg" id="final-msg">
+          <p>Dans quelques heures, vous allez présenter notre histoire au monde. On voulait vous dire… merci.</p>
+          <p>Merci de raconter ce qu'on vit. Merci de nous défendre quand les rumeurs s'emballent. Merci de nous rappeler pourquoi on est ici quand le doute s'installe.</p>
+          <p>Vous êtes notre voix, notre lien avec la Terre. Sans vous, cette mission ne serait que des données dans un serveur.</p>
+          <p class="final__big">Avec vous, c'est une histoire humaine.</p>
+          <p class="final__bye">À bientôt, la Terre. On a une planète à explorer.</p>
+        </div>
+        <div class="final__faces" aria-hidden="true">
+          <img src="/img/crew-ripley.webp" alt="" /><img src="/img/crew-patel.webp" alt="" /><img src="/img/crew-laurent.webp" alt="" /><img src="/img/crew-wong.webp" alt="" /><img src="/img/crew-silva.webp" alt="" /><img src="/img/crew-davis.webp" alt="" />
+        </div>
+      </div>
+
+      <div class="credits" id="credits">
+        <img class="credits__logo" src="/img/logo-chrome.webp" alt="CHROME" />
+        <p class="credits__lead">Une mission racontée par la cellule de communication du Centre de Contrôle Aurora</p>
+        <div class="credits__stats">
+          <p><strong data-count="32">0</strong><span>heures</span></p>
+          <p><strong data-count="45">0</strong><span>missions accomplies</span></p>
+          <p><strong data-count="7">0</strong><span>vidéos</span></p>
+          <p><strong data-count="0">0</strong><span>mot interdit publié</span></p>
+        </div>
+        <dl class="credits__roll">
+          <div><dt>Direction de cellule</dt><dd>Edouard Fort</dd><dd>Mathis Duclos</dd></div>
+          <div><dt>Rédaction</dt><dd>Hélène Tea</dd><dd>Clémence Hauvel</dd></div>
+          <div><dt>Création graphique</dt><dd>Eric Tran-Ky</dd><dd>Edouard Fort</dd><dd>Lennon Theodort</dd></div>
+          <div><dt>Vidéo</dt><dd>Edouard Fort</dd><dd>Eric Tran-Ky</dd></div>
+          <div><dt>Web</dt><dd>Thibaud Von Borowski</dd><dd>Mathis Duclos</dd></div>
+          <div><dt>Cartographie, visualisation, 3D</dt><dd>Eric Tran-Ky</dd></div>
+          <div><dt>Démenti officiel</dt><dd>Clémence Hauvel, rédaction</dd><dd>Eric Tran-Ky, mise en forme</dd></div>
+          <div><dt>Outils</dt><dd>Figma, After Effects, Premiere Pro, Blender, Three.js</dd><dd>Une IA en assistante : code, relectures, scripts</dd></div>
+          <div><dt>Équipage de l'Odyssey IV</dt><dd>Cdt. E. Ripley · Dr. S. Patel · Lt. A. Laurent</dd><dd>Spc. T. Wong · Dr. E. Silva · Spc. N. Davis</dd></div>
+        </dl>
+        <nav class="credits__web" aria-label="Rendus web de la cellule">
+          <p class="kicker">Nos rendus web, toujours en ligne</p>
+          <ul>
+            <li><a href="https://chrome-cca.netlify.app/" target="_blank" rel="noopener"><span class="web__name">Site vitrine du Centre de Contrôle</span><span class="web__code">SOC-03</span><span class="web__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://chrome-cca.netlify.app/decouverte" target="_blank" rel="noopener"><span class="web__name">Section découverte</span><span class="web__code">EVT09-D</span><span class="web__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://chrome-cca.netlify.app/eva#signal" target="_blank" rel="noopener"><span class="web__name">Visualiseur interactif du signal</span><span class="web__code">EVT09-F</span><span class="web__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://chrome-cca.netlify.app/crise" target="_blank" rel="noopener"><span class="web__name">Centre de crise en ligne</span><span class="web__code">EVT11-D</span><span class="web__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://chrome-cca.netlify.app/verif" target="_blank" rel="noopener"><span class="web__name">Vérificateur vrai ou faux</span><span class="web__code">EVT-10</span><span class="web__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://chrome-cca.netlify.app/#decodeur" target="_blank" rel="noopener"><span class="web__name">Décodeur du message</span><span class="web__code">EVT13-C</span><span class="web__arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </nav>
+        <div class="credits__docs">
+          <figure class="doc" data-doc="/img/planche-da.webp" data-title="Planche d'identité visuelle"><img src="/img/planche-da.webp" alt="Planche d'identité visuelle de CHROME" loading="lazy" /><figcaption>Identité visuelle</figcaption></figure>
+          <figure class="doc doc--wide" data-doc="/img/kit-reseaux.webp" data-title="Kit réseaux sociaux"><img src="/img/kit-reseaux.webp" alt="Kit réseaux sociaux de CHROME" loading="lazy" /><figcaption>Kit réseaux sociaux</figcaption></figure>
+          <figure class="doc" data-doc="/img/premier-contact-v.webp" data-title="Premier contact · vertical"><img src="/img/premier-contact-v.webp" alt="Premier contact en format vertical" loading="lazy" /><figcaption>Premier contact · 9:16</figcaption></figure>
+        </div>
+        <p class="credits__end">Fin de transmission.</p>
+        <button class="btn-chrome" id="btn-replay">Revivre la mission</button>
+        <p class="credits__legal">Mission AURORA · hackathon CCA · décembre 2079 · CHROME, cellule de communication</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ░░ Visionneuse de documents ░░ -->
+  <dialog class="viewer" id="viewer">
+    <button class="viewer__close" id="viewer-close" aria-label="Fermer">×</button>
+    <p class="viewer__title" id="viewer-title"></p>
+    <div class="viewer__scroll"><img id="viewer-img" alt="" /></div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
